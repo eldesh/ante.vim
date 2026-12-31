@@ -42,6 +42,15 @@ local function test()
     check(inner .. '/src/deep/file.an', inner)
     check(other .. '/src/main.an', other)
     check(loose .. '/standalone.an', loose)
+
+    local non_marker = outer .. '/directory-marker'
+    vim.fn.mkdir(non_marker .. '/ante.toml', 'p')
+    check(non_marker .. '/src/main.an', outer)
+
+    vim.env.ANTE_ROOT_CASE = 'expanded'
+    local literal = tmp .. '/project-$ANTE_ROOT_CASE'
+    write(literal .. '/ante.toml')
+    check(literal .. '/src/main.an', literal)
 end
 
 local original_cwd = vim.fn.getcwd()
